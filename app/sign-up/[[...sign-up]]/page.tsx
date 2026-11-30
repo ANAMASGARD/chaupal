@@ -8,10 +8,10 @@ const clerkAppearance = {
     colorBackground: "#fff1c9",
     colorText: "#000000",
     colorInputBackground: "#ffffff",
-    borderRadius: "0px",
+    borderRadius: "0.75rem",
   },
   elements: {
-    card: "border-[3px] border-black shadow-xl rounded-none",
+    card: "border-[3px] border-black shadow-xl",
     headerTitle: "font-head text-2xl",
     socialButtonsBlockButton: "border-[3px] border-black shadow-md min-h-12 font-semibold",
     formButtonPrimary: "border-[3px] border-black bg-genda text-black shadow-md min-h-12",

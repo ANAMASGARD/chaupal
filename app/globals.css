@@ -43,7 +43,7 @@
 }
 
 :root {
-  --radius: 0;
+  --radius: 0.75rem;
   --background: #fff1c9;
   --foreground: #000;
   --card: #fff;
@@ -152,5 +152,22 @@ h3 {
   }
   .stage-main {
     max-width: none;
+  }
+}
+
+/* Rounded neobrutalism: every outlined box gets the theme radius; explicit rounded-* utilities win. */
+@layer base {
+  button,
+  input,
+  select,
+  textarea,
+  [class*="border-2"],
+  [class*="border-[3px]"],
+  [class*="border-[4px]"] {
+    border-radius: var(--radius);
+  }
+  [class*="divide-y-[3px]"],
+  .stage-main > div {
+    overflow: hidden;
   }
 }

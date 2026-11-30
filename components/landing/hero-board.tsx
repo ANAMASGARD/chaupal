@@ -12,7 +12,7 @@ export function HeroBoard() {
         <span aria-hidden className="absolute -bottom-[15px] right-10 h-6 w-6 rotate-45 border-b-[3px] border-r-[3px] border-black bg-white" />
       </div>
 
-      <div className="relative grid grid-cols-4 border-[3px] border-black shadow-xl">
+      <div className="relative grid grid-cols-4 overflow-hidden border-[3px] border-black shadow-xl">
         {RANKS.map((rank, r) =>
           FILES.map((file, c) => {
             const dark = (r + c) % 2 === 1;

@@ -103,3 +103,8 @@ Working notes for humans and agents. Update the changelog with every commit.
   rangoli canvas are sized by `--stage: calc(100dvh - 15.5rem)` in a two-column
   `.stage-grid`, so the whole board, status and voice bar fit a 1024×640 laptop window.
   Voice bar is one 64px row; move messages moved to the sidebar; dashboard tiles in 4 columns.
+- 2026-11-30 — `style: rounded corners across the neobrutalist UI`. `--radius: 0.75rem`;
+  a base-layer rule rounds buttons, inputs and every outlined box (`border-2`,
+  `border-[3px]`, `border-[4px]`), with explicit `rounded-*` utilities still winning
+  (the mic stays round). Divided lists and the board stage clip to the radius; Clerk
+  sign-in/up use the same radius.

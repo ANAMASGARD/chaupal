@@ -58,7 +58,7 @@ export function NavMenu() {
         <div
           ref={panel}
           id="main-menu"
-          className="absolute right-0 top-[calc(100%+0.5rem)] z-50 w-72 border-[3px] border-black bg-white shadow-xl"
+          className="absolute right-0 top-[calc(100%+0.5rem)] z-50 w-72 overflow-hidden border-[3px] border-black bg-white shadow-xl"
         >
           <nav aria-label="Main">
             <ul className="divide-y-[3px] divide-black">
