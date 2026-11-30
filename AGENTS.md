@@ -32,8 +32,8 @@ Fly.io Sprite; the agent's LLM and Gnani speech go through Sprites Connectors.
   only when the base URL is not a Sprites gateway URL (local dev). Never write
   `OPENAI_API_KEY`/`GNANI_API_KEY` into the Sprite.
 - **Auth.** Every query is scoped to the Clerk user from `requireUser()`; never trust a
-  client-supplied user ID. Second-factor enforcement in `proxy.ts` stays.
-- Accessibility: 20px base text, 48px touch targets, visible focus, reduced motion,
+  client-supplied user ID.
+- Accessibility: 18px base text, 48px touch targets, visible focus, reduced motion,
   bilingual labels for primary controls.
 
 ## Layout

@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 
 export default clerkMiddleware(async (auth, request) => {
   const path = request.nextUrl.pathname;
-  if (path === "/" || path === "/two-step" || /^\/sign-(in|up)(\/|$)/.test(path)) return;
+  if (path === "/" || /^\/sign-(in|up)(\/|$)/.test(path)) return;
 
   const session = await auth();
   const isApi = /^\/(api|trpc)(\/|$)/.test(path);
@@ -16,12 +16,6 @@ export default clerkMiddleware(async (auth, request) => {
     return session.redirectToSignIn({ returnBackUrl: publicUrl.toString() });
   }
 
-  if ((session.factorVerificationAge?.[1] ?? -1) < 0) {
-    if (isApi) {
-      return NextResponse.json({ error: "Sign in with a second factor to continue." }, { status: 403 });
-    }
-    return NextResponse.rewrite(new URL("/two-step", request.url), { status: 403 });
-  }
 });
 
 export const config = {

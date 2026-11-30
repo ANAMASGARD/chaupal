@@ -63,7 +63,7 @@ connectors from inside the Sprite.
 ## Stack
 
 Next.js 16 (App Router, Cache Components) · React 19 · Tailwind CSS 4 with the
-[neobrutalism](https://neobrutalism.com) shadcn registry · Clerk (with enforced second factor) · Neon
+[neobrutalism](https://neobrutalism.com) shadcn registry · Clerk (Google, GitHub, Facebook, Microsoft SSO) · Neon
 Postgres + Drizzle · chess.js + react-chessboard · zod · Gnani · OpenAI · Telegram Bot API · Fly.io Sprites.
 
 ## Run locally

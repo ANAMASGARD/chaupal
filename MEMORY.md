@@ -91,3 +91,9 @@ Working notes for humans and agents. Update the changelog with every commit.
   clear. `/rangoli` studio: tap-to-fill palette, pattern controls, "Show the family" which
   renders the SVG to PNG in the browser and attaches it to the pending share. Live test:
   "बीच में पीला और बाहर लाल भरो" filled exactly {center: yellow, border: red}.
+- 2026-11-30 — `feat: social sign-in without mandatory two-factor`. Removed the
+  second-factor gate from `proxy.ts` and the `/two-step` page; set Clerk
+  `auth_multi_factor.required_for_sign_in/up` to false (MFA stays optional). Enabled
+  Google, GitHub, Facebook and Microsoft OAuth on the development instance (shared dev
+  credentials; production needs each provider's own client ID/secret). Sign-in/up pages
+  use the Chaupal theme and land on `/dashboard`.

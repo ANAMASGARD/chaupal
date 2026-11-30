@@ -117,8 +117,8 @@ export default function Home() {
               Gnani speech understands Hindi, English and Hinglish, and answers in a natural Indian voice.
             </li>
             <li className="border-l-[6px] border-sindoor pl-5">
-              Sign-in with two-step verification. Your games and conversations are visible only to you and the
-              family you invite.
+              Sign in with Google, GitHub, Facebook or Microsoft — or email. Your games and conversations are
+              visible only to you and the family you invite.
             </li>
           </ul>
         </section>
