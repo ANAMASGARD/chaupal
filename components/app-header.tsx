@@ -1,26 +1,23 @@
 import { UserButton } from "@clerk/nextjs";
-import Link from "next/link";
+import { Menu } from "lucide-react";
+import { Suspense } from "react";
+import { NavMenu } from "@/components/nav-menu";
 import { SiteHeader } from "@/components/site-header";
-
-const links = [
-  { href: "/dashboard", en: "Home", hi: "घर" },
-  { href: "/rangoli", en: "Rangoli", hi: "रंगोली" },
-  { href: "/family", en: "Family", hi: "परिवार" },
-];
 
 export function AppHeader() {
   return (
     <SiteHeader>
-      <ul className="hidden items-center gap-1 md:flex">
-        {links.map((l) => (
-          <li key={l.href}>
-            <Link href={l.href} className="flex min-h-12 items-center gap-2 px-3 text-lg font-semibold hover:underline">
-              {l.en} <span lang="hi" className="text-muted-foreground">{l.hi}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
       <UserButton />
+      <Suspense
+        fallback={
+          <span className="flex h-12 items-center gap-2 border-[3px] border-black bg-white px-3 font-head shadow-md">
+            <Menu className="size-6" aria-hidden />
+            <span className="hidden sm:inline">Menu</span>
+          </span>
+        }
+      >
+        <NavMenu />
+      </Suspense>
     </SiteHeader>
   );
 }

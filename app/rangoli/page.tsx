@@ -17,9 +17,10 @@ export default function RangoliPage() {
   return (
     <>
       <AppHeader />
-      <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-5 pb-48 pt-8">
-        <h1 className="text-4xl sm:text-5xl">Rangoli at the doorstep</h1>
-        <p lang="hi" className="mb-8 mt-2 text-2xl font-semibold text-mor">दरवाज़े की रंगोली</p>
+      <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 pb-28 pt-4">
+        <h1 className="mb-3 flex flex-wrap items-baseline gap-x-3 text-2xl">
+          Rangoli at the doorstep <span lang="hi" className="font-hindi text-xl font-extrabold text-mor">दरवाज़े की रंगोली</span>
+        </h1>
         <Suspense fallback={<p className="text-xl">Drawing…</p>}>
           <Studio />
         </Suspense>

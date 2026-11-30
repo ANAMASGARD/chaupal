@@ -60,9 +60,9 @@ export default function FamilyPage() {
   return (
     <>
       <AppHeader />
-      <main id="main" className="mx-auto w-full max-w-4xl flex-1 px-5 pb-48 pt-10">
-        <h1 className="text-4xl sm:text-5xl">Family</h1>
-        <p className="mb-8 mt-2 text-xl">Nothing leaves the house without your say. <span lang="hi">आपकी हाँ के बिना कुछ नहीं जाता।</span></p>
+      <main id="main" className="mx-auto w-full max-w-4xl flex-1 px-4 pb-28 pt-6">
+        <h1 className="text-3xl">Family <span lang="hi" className="font-hindi text-xl font-extrabold text-mor">परिवार</span></h1>
+        <p className="mb-5 mt-1 text-lg">Nothing leaves the house without your say. <span lang="hi">आपकी हाँ के बिना कुछ नहीं जाता।</span></p>
         <Suspense fallback={<p className="text-xl">Loading…</p>}>
           <Family />
         </Suspense>

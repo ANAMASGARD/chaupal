@@ -129,12 +129,12 @@ export function GameRoom({ initial, inviteUrl }: { initial: GameView; inviteUrl?
           : `${game.turn === "w" ? game.white : game.black} is thinking…`;
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
-      <div className="min-w-0">
-        <p role="status" aria-live="polite" className={`mb-4 border-[3px] border-black px-5 py-3 font-head text-2xl ${myTurn ? "bg-genda" : "bg-white"}`}>
+    <div className="stage-grid">
+      <div className="stage-main">
+        <p role="status" aria-live="polite" className={`mb-3 border-[3px] border-black px-4 py-2 font-head text-lg ${myTurn ? "bg-genda" : "bg-white"}`}>
           {status}
         </p>
-        <div className="border-[3px] border-black shadow-xl">
+        <div className="border-[3px] border-black shadow-lg">
           <Chessboard
             options={{
               id: `game-${game.id}`,
@@ -155,23 +155,23 @@ export function GameRoom({ initial, inviteUrl }: { initial: GameView; inviteUrl?
             }}
           />
         </div>
+      </div>
+
+      <aside className="flex flex-col gap-3 text-base">
         {notice && (
-          <p role="alert" className={`mt-4 border-[3px] border-black px-5 py-3 text-lg ${notice.tone === "warn" ? "bg-sindoor" : "bg-white"}`}>
+          <p role="alert" className={`border-[3px] border-black px-4 py-2 font-semibold ${notice.tone === "warn" ? "bg-sindoor" : "bg-white"}`}>
             {notice.text}
           </p>
         )}
-      </div>
-
-      <aside className="flex flex-col gap-5">
-        <div className="border-[3px] border-black bg-white p-5 text-lg">
+        <div className="border-[3px] border-black bg-white px-4 py-3">
           <p><span aria-hidden>♔</span> {game.white}{game.myColor === "w" && " (you)"}</p>
           <p><span aria-hidden>♚</span> {game.black}{game.myColor === "b" && " (you)"}</p>
         </div>
 
         {game.status === "waiting" && inviteUrl && (
-          <div className="border-[3px] border-black bg-genda p-5">
-            <p className="font-head text-xl">Invite your family</p>
-            <p className="mt-2 break-all text-base">{inviteUrl}</p>
+          <div className="border-[3px] border-black bg-genda p-4">
+            <p className="font-head text-lg">Invite your family</p>
+            <p className="mt-1 break-all text-sm">{inviteUrl}</p>
             <Button
               className="mt-3 w-full bg-white"
               variant="outline"
@@ -188,12 +188,12 @@ export function GameRoom({ initial, inviteUrl }: { initial: GameView; inviteUrl?
           </div>
         )}
 
-        <div className="border-[3px] border-black bg-white p-5">
-          <h2 className="text-xl">Moves</h2>
+        <div className="border-[3px] border-black bg-white px-4 py-3">
+          <h2 className="text-lg">Moves</h2>
           {game.moves.length === 0 ? (
             <p className="mt-2 text-base">No moves yet.</p>
           ) : (
-            <ol className="mt-2 grid max-h-64 grid-cols-2 gap-x-4 overflow-y-auto font-head text-lg">
+            <ol className="mt-1 grid max-h-[calc(var(--stage)-14rem)] min-h-16 grid-cols-2 gap-x-4 overflow-y-auto font-head text-base">
               {game.moves.map((m, i) => (
                 <li key={i} className={m.mine ? "" : "text-mor"}>
                   {i % 2 === 0 && <span className="text-muted-foreground">{i / 2 + 1}. </span>}

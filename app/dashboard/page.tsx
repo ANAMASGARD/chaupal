@@ -29,26 +29,27 @@ async function Dashboard() {
 
   return (
     <>
-      <h1 className="text-4xl sm:text-5xl">Namaste, {profile.displayName}</h1>
-      <p lang="hi" className="mt-2 text-2xl font-semibold text-mor">आज क्या करें?</p>
+      <h1 className="flex flex-wrap items-baseline gap-x-3 text-3xl">
+        Namaste, {profile.displayName} <span lang="hi" className="font-hindi text-xl font-extrabold text-mor">आज क्या करें?</span>
+      </h1>
 
-      <ul className="mt-10 grid gap-6 sm:grid-cols-2">
+      <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {tiles.map((t) => (
           <li key={t.href}>
             <Link
               href={t.href}
-              className={`block min-h-40 border-[3px] border-black p-7 shadow-lg transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-xl active:translate-x-1 active:translate-y-1 active:shadow-none ${t.tone}`}
+              className={`block h-full min-h-32 border-[3px] border-black p-5 shadow-lg transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-xl active:translate-x-1 active:translate-y-1 active:shadow-none ${t.tone}`}
             >
-              <span className="block font-head text-3xl">{t.en}</span>
-              <span lang="hi" className="block text-2xl font-extrabold">{t.hi}</span>
-              <span className="mt-3 block text-lg">{t.note}</span>
+              <span className="block font-head text-2xl leading-tight">{t.en}</span>
+              <span lang="hi" className="block text-xl font-extrabold">{t.hi}</span>
+              <span className="mt-2 block text-base">{t.note}</span>
             </Link>
           </li>
         ))}
       </ul>
 
-      <section className="mt-14">
-        <h2 className="text-3xl">Recent games</h2>
+      <section className="mt-8">
+        <h2 className="text-2xl">Recent games</h2>
         {recent.length === 0 ? (
           <p className="mt-4 text-lg">No games yet. Start one with “Play chess”, or just say “शतरंज खेलते हैं”.</p>
         ) : (
@@ -57,7 +58,7 @@ async function Dashboard() {
               const opponent = g.whiteId === userId ? g.blackName ?? (g.mode === "computer" ? "Computer" : "Waiting for family") : g.whiteName;
               return (
                 <li key={g.id}>
-                  <Link href={`/play/${g.id}`} className="flex min-h-14 items-center justify-between gap-4 px-5 py-3 text-lg hover:bg-haldi">
+                  <Link href={`/play/${g.id}`} className="flex min-h-12 items-center justify-between gap-4 px-4 py-2 text-base hover:bg-haldi">
                     <span>vs {opponent}</span>
                     <span className="font-semibold">{g.status === "finished" ? g.result ?? "Finished" : g.status === "waiting" ? "Invite sent" : "In progress"}</span>
                   </Link>
@@ -75,7 +76,7 @@ export default function DashboardPage() {
   return (
     <>
       <AppHeader />
-      <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-5 pb-48 pt-10">
+      <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 pb-28 pt-6">
         <Suspense fallback={<p className="text-xl">Opening your chaupal…</p>}>
           <Dashboard />
         </Suspense>

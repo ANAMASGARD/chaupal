@@ -66,7 +66,12 @@
 }
 
 html {
-  font-size: 125%; /* 20px base for older eyes */
+  font-size: 112.5%; /* 18px base: large for older eyes, still fits a laptop screen */
+}
+
+/* Height left for a board between the sticky header, status line and voice bar. */
+:root {
+  --stage: calc(100dvh - 15.5rem);
 }
 
 body {
@@ -126,5 +131,26 @@ h3 {
     animation-duration: 0.01ms !important;
     animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Board/canvas pages: the square stage is sized by viewport height so it fits one screen. */
+.stage-grid {
+  display: grid;
+  align-items: start;
+  gap: 1.25rem;
+}
+.stage-main {
+  width: 100%;
+  min-width: 0;
+  max-width: max(18rem, var(--stage));
+  margin-inline: auto;
+}
+@media (min-width: 768px) {
+  .stage-grid {
+    grid-template-columns: min(max(18rem, var(--stage)), 62vw) minmax(15rem, 1fr);
+  }
+  .stage-main {
+    max-width: none;
   }
 }

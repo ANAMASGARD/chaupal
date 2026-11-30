@@ -97,3 +97,9 @@ Working notes for humans and agents. Update the changelog with every commit.
   Google, GitHub, Facebook and Microsoft OAuth on the development instance (shared dev
   credentials; production needs each provider's own client ID/secret). Sign-in/up pages
   use the Chaupal theme and land on `/dashboard`.
+- 2026-11-30 — `feat: compact single-screen layout with hamburger menu`. 18px base;
+  sticky compact header with a hamburger menu (Home, Play chess, Rangoli, Family,
+  Account; Escape/outside click closes, current page highlighted). Chess board and
+  rangoli canvas are sized by `--stage: calc(100dvh - 15.5rem)` in a two-column
+  `.stage-grid`, so the whole board, status and voice bar fit a 1024×640 laptop window.
+  Voice bar is one 64px row; move messages moved to the sidebar; dashboard tiles in 4 columns.

@@ -52,9 +52,9 @@ export function RangoliStudio({ initial }: { initial: View }) {
   const fill = (region: Region) => act("fill_rangoli_regions", { fills: [{ region, color }] });
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
-      <div className="min-w-0">
-        <div className="mx-auto aspect-square w-full max-w-[36rem] border-[3px] border-black bg-haldi shadow-xl">
+    <div className="stage-grid">
+      <div className="stage-main">
+        <div className="aspect-square w-full border-[3px] border-black bg-haldi shadow-lg">
           <svg id={RANGOLI_SVG_ID} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Your rangoli" className="h-full w-full">
             <rect width="600" height="600" fill="#fff1c9" />
             {shapes.map((s, i) => {
@@ -77,32 +77,32 @@ export function RangoliStudio({ initial }: { initial: View }) {
             })}
           </svg>
         </div>
-        {message && <p role="alert" className="mt-4 border-[3px] border-black bg-sindoor px-5 py-3 text-lg">{message}</p>}
-      </div>
+              </div>
 
-      <aside className="flex flex-col gap-5">
-        <fieldset className="border-[3px] border-black bg-white p-5">
-          <legend className="px-2 font-head text-xl">Colour <span lang="hi" className="font-hindi">रंग</span></legend>
-          <div className="grid grid-cols-3 gap-3">
+      <aside className="flex flex-col gap-3 text-base">
+        {message && <p role="alert" className="border-[3px] border-black bg-sindoor px-4 py-2 font-semibold">{message}</p>}
+        <fieldset className="border-[3px] border-black bg-white px-4 pb-3 pt-1">
+          <legend className="px-2 font-head text-lg">Colour <span lang="hi" className="font-hindi">रंग</span></legend>
+          <div className="grid grid-cols-5 gap-2">
             {(Object.keys(COLORS) as ColorName[]).map((c) => (
               <button
                 key={c}
                 type="button"
                 aria-pressed={color === c}
                 onClick={() => setColor(c)}
-                className={`flex min-h-16 flex-col items-center justify-center border-[3px] border-black text-sm font-semibold ${color === c ? "shadow-none ring-4 ring-neel ring-offset-2" : "shadow-md"}`}
+                className={`flex min-h-12 flex-col items-center justify-center border-[3px] border-black text-xs font-semibold ${color === c ? "shadow-none ring-4 ring-neel ring-offset-2" : "shadow-md"}`}
                 style={{ backgroundColor: COLORS[c].hex, color: ["blue", "purple", "teal", "red"].includes(c) ? "#fff" : "#000" }}
               >
-                <span lang="hi" className="font-hindi text-base">{COLORS[c].hi}</span>
+                <span lang="hi" className="font-hindi text-sm leading-none">{COLORS[c].hi}</span>
               </button>
             ))}
           </div>
-          <p className="mt-3 text-base">Tap a part of the rangoli to colour it — or just say “बीच में पीला, बाहर लाल”.</p>
+          <p className="mt-2 text-sm">Tap a part of the rangoli to colour it — or just say “बीच में पीला, बाहर लाल”.</p>
         </fieldset>
 
-        <div className="border-[3px] border-black bg-white p-5">
-          <p className="font-head text-xl">Pattern <span lang="hi" className="font-hindi">डिज़ाइन</span></p>
-          <div className="mt-3 grid grid-cols-3 gap-2">
+        <div className="border-[3px] border-black bg-white px-4 py-3">
+          <p className="font-head text-lg">Pattern <span lang="hi" className="font-hindi">डिज़ाइन</span></p>
+          <div className="mt-2 grid grid-cols-3 gap-2">
             {(["lotus", "leaf", "drop"] as const).map((p) => (
               <Button key={p} size="default" variant={view.design.petal === p ? "default" : "outline"} className="bg-white data-[variant=default]:bg-primary" disabled={busy} onClick={() => act("set_rangoli_design", { symmetry: view.design.symmetry, petal: p })}>
                 {p}
@@ -119,7 +119,6 @@ export function RangoliStudio({ initial }: { initial: View }) {
         </div>
 
         <Button
-          size="xl"
           variant="secondary"
           disabled={busy}
           onClick={async () => {

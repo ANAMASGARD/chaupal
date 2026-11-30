@@ -174,27 +174,27 @@ export function VoiceBar({ context = {} }: { context?: AgentContext }) {
       <div className="absolute inset-x-0 bottom-full px-4">
         <ConsentCard />
       </div>
-      <div className="mx-auto flex max-w-6xl items-end gap-4 px-4 py-3 sm:gap-6">
+      <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2 sm:gap-5">
         <button
           type="button"
           onClick={onMic}
           aria-label={phase === "listening" ? "Stop recording" : phase === "idle" ? "Start talking" : "Stop"}
-          className={`relative -mt-10 flex h-24 w-24 shrink-0 items-center justify-center rounded-full border-[4px] border-black shadow-lg transition-transform active:translate-x-1 active:translate-y-1 active:shadow-none ${
+          className={`relative flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-[4px] border-black shadow-lg transition-transform active:translate-x-1 active:translate-y-1 active:shadow-none ${
             phase === "listening" ? "bg-black text-sindoor" : "bg-sindoor text-black"
           }`}
         >
           {phase === "listening" && <span aria-hidden className="absolute inset-0 animate-ping rounded-full border-4 border-sindoor" />}
-          {busy ? <Loader2 className="size-10 animate-spin" /> : phase === "idle" ? <Mic className="size-10" /> : <Square className="size-9 fill-current" />}
+          {busy ? <Loader2 className="size-8 animate-spin" /> : phase === "idle" ? <Mic className="size-8" /> : <Square className="size-7 fill-current" />}
         </button>
 
-        <div className="min-w-0 flex-1 pb-1" aria-live="polite">
-          <p className="font-head text-xl">
-            {label.en} <span lang="hi" className="font-hindi text-lg font-extrabold text-mor">{label.hi}</span>
+        <div className="min-w-0 flex-1" aria-live="polite">
+          <p className="font-head text-lg leading-tight">
+            {label.en} <span lang="hi" className="font-hindi text-base font-extrabold text-mor">{label.hi}</span>
           </p>
-          {heard && <p className="truncate text-base text-muted-foreground">You: {heard}</p>}
-          {reply && <p className="line-clamp-2 text-lg">{reply}</p>}
+          {heard && <p className="truncate text-sm text-muted-foreground">You: {heard}</p>}
+          {reply && <p className="line-clamp-1 text-base sm:line-clamp-2">{reply}</p>}
           {steps.length > 0 && (
-            <ul className="mt-1 flex flex-wrap gap-2" aria-label="What Chaupal did">
+            <ul className="mt-0.5 flex flex-wrap gap-1.5" aria-label="What Chaupal did">
               {steps.filter((s) => !s.name.startsWith("get_") || !s.ok).map((s, i) => (
                 <li key={i} className={`border-2 border-black px-2 text-sm font-semibold ${s.ok ? "bg-genda" : "bg-sindoor"}`}>
                   {s.summary}
@@ -227,7 +227,7 @@ export function VoiceBar({ context = {} }: { context?: AgentContext }) {
           )}
         </div>
 
-        <div className="flex flex-col gap-2 pb-1">
+        <div className="flex gap-2">
           <button
             type="button"
             onClick={() => setTyping((t) => !t)}

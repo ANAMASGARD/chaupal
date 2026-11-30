@@ -29,7 +29,7 @@ export default function PlayPage({ params }: PageProps<"/play/[gameId]">) {
   return (
     <>
       <AppHeader />
-      <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-5 pb-48 pt-8">
+      <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 pb-28 pt-4">
         <Suspense fallback={<p className="text-xl">Setting up the board…</p>}>
           <Room params={params} />
         </Suspense>
