@@ -133,3 +133,9 @@ Working notes for humans and agents. Update the changelog with every commit.
   on the haldi page colour), black pieces are true ebony instead of indigo (also on the
   landing scene), camera tilted about 60° so every square is visible like the 2D board,
   orbit limited to small tilts, contact shadows added under the board.
+- 2026-11-30 — `feat: 3D-only chess board, frameless and auto-fitted`. Removed the 2D
+  board and the 2D/3D toggle (react-chessboard no longer used in the room). The 3D board
+  has no outer frame or background; canvas is 13:10 in a wider `.stage-wide` column
+  (height still equals `--stage`, so it fits a laptop screen), and drei `<Bounds fit
+  observe>` frames the board plus a hidden piece-height box so no corner or back-rank
+  piece is cropped at any width. Second side's pieces are deep blue (`#1d2b8f`) again.

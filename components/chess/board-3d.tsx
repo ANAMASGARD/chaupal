@@ -1,6 +1,6 @@
 "use client";
 
-import { ContactShadows, OrbitControls, Outlines, RoundedBox } from "@react-three/drei";
+import { Bounds, ContactShadows, OrbitControls, Outlines, RoundedBox } from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Chess } from "chess.js";
 import { useMemo, useRef, useState } from "react";
@@ -115,10 +115,16 @@ function BoardScene({ fen, orientation, selected, targets, lastMove, interactive
       <hemisphereLight args={["#fff8e7", "#8a6d3b", 0.6]} />
       <pointLight position={[3.5, 7, 3]} intensity={60} color="#ffcf8a" castShadow shadow-mapSize={[1024, 1024]} />
       <directionalLight position={[-6, 8, -4]} intensity={0.6} color="#b8c4ff" />
-      <RoundedBox args={[9, 0.5, 9]} radius={0.18} position={[0, -0.36, 0]} receiveShadow>
-        <meshStandardMaterial color="#ffb703" roughness={0.6} />
-        <Outlines thickness={0.05} color="black" />
-      </RoundedBox>
+      <Bounds fit observe margin={1.04}>
+        <RoundedBox args={[9, 0.5, 9]} radius={0.18} position={[0, -0.36, 0]} receiveShadow>
+          <meshStandardMaterial color="#ffb703" roughness={0.6} />
+          <Outlines thickness={0.05} color="black" />
+        </RoundedBox>
+        {/* Invisible box covering the tallest pieces so the fit never crops the back rank. */}
+        <mesh position={[0, 0.6, 0]} visible={false}>
+          <boxGeometry args={[9, 1.3, 9]} />
+        </mesh>
+      </Bounds>
       {squares}
       {targets.map((sq) => {
         const [x, z] = squareToXZ(sq);
@@ -142,6 +148,7 @@ function BoardScene({ fen, orientation, selected, targets, lastMove, interactive
       ))}
       <ContactShadows position={[0, -0.62, 0]} opacity={0.45} scale={13} blur={2.4} far={3} />
       <OrbitControls
+        makeDefault
         enableZoom={false}
         enablePan={false}
         minPolarAngle={0.2}
@@ -154,10 +161,10 @@ function BoardScene({ fen, orientation, selected, targets, lastMove, interactive
 }
 
 export default function Board3D(props: Props) {
-  const z = props.orientation === "white" ? 6.6 : -6.6;
+  const z = props.orientation === "white" ? 7.4 : -7.4;
   return (
-    <div className="aspect-square w-full cursor-pointer bg-haldi">
-      <Canvas key={props.orientation} shadows dpr={[1, 2]} gl={{ alpha: true }} camera={{ position: [0, 12.2, z], fov: 40 }}>
+    <div className="aspect-[13/10] w-full cursor-pointer">
+      <Canvas key={props.orientation} shadows dpr={[1, 2]} gl={{ alpha: true }} camera={{ position: [0, 11.5, z], fov: 35 }}>
         <BoardScene {...props} />
       </Canvas>
     </div>

@@ -3,7 +3,6 @@
 import { Chess, type Square } from "chess.js";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { Chessboard } from "react-chessboard";
 import { requestShare } from "@/components/share/consent-card";
 import { Button } from "@/components/ui/button";
 import type { GameView } from "@/lib/chess/repo";
@@ -11,13 +10,11 @@ import type { GameView } from "@/lib/chess/repo";
 const Board3D = dynamic(() => import("./board-3d"), {
   ssr: false,
   loading: () => (
-    <div className="flex aspect-square w-full items-center justify-center bg-haldi">
+    <div className="flex aspect-[13/10] w-full items-center justify-center">
       <span className="animate-pulse text-7xl" aria-hidden>♞</span>
     </div>
   ),
 });
-
-const VIEW_KEY = "chaupal_board_view";
 
 export const REFRESH_EVENT = "chaupal:refresh";
 
@@ -35,16 +32,6 @@ async function postAction(name: string, input: unknown) {
 export function GameRoom({ initial, inviteUrl }: { initial: GameView; inviteUrl?: string }) {
   const [game, setGame] = useState(initial);
   const [selected, setSelected] = useState<string | null>(null);
-  const [view3d, setView3d] = useState(true);
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- restoring a saved preference after hydration
-    if (localStorage.getItem(VIEW_KEY) === "2d") setView3d(false);
-  }, []);
-  const toggleView = () =>
-    setView3d((v) => {
-      localStorage.setItem(VIEW_KEY, v ? "2d" : "3d");
-      return !v;
-    });
   const [notice, setNotice] = useState<{ tone: "info" | "warn"; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -117,9 +104,6 @@ export function GameRoom({ initial, inviteUrl }: { initial: GameView; inviteUrl?
     }
   };
 
-  const isLegal = (from: string, to: string) =>
-    chess.moves({ square: from as Square, verbose: true }).some((m) => m.to === to);
-
   const onSquareClick = ({ square, piece }: { square: string; piece: { pieceType: string } | null }) => {
     if (!myTurn || busy) return;
     if (selected && targets.includes(square as Square)) {
@@ -130,16 +114,7 @@ export function GameRoom({ initial, inviteUrl }: { initial: GameView; inviteUrl?
     setSelected(mine ? square : null);
   };
 
-  const squareStyles: Record<string, React.CSSProperties> = {};
-  if (selected) squareStyles[selected] = { boxShadow: "inset 0 0 0 5px #2f3a8f" };
-  for (const t of targets) {
-    squareStyles[t] = { background: "radial-gradient(circle, rgba(47,58,143,.85) 22%, transparent 24%)" };
-  }
   const last = game.moves[game.moves.length - 1];
-  if (last) {
-    squareStyles[last.from] = { ...squareStyles[last.from], backgroundColor: "rgba(255,183,3,.55)" };
-    squareStyles[last.to] = { ...squareStyles[last.to], backgroundColor: "rgba(255,183,3,.75)" };
-  }
 
   const status =
     game.status === "waiting"
@@ -151,55 +126,20 @@ export function GameRoom({ initial, inviteUrl }: { initial: GameView; inviteUrl?
           : `${game.turn === "w" ? game.white : game.black} is thinking…`;
 
   return (
-    <div className="stage-grid">
+    <div className="stage-grid stage-wide">
       <div className="stage-main">
-        <div className="mb-3 flex items-stretch gap-2">
-          <p role="status" aria-live="polite" className={`flex-1 border-[3px] border-black px-4 py-2 font-head text-lg ${myTurn ? "bg-genda" : "bg-white"}`}>
-            {status}
-          </p>
-          <button
-            type="button"
-            onClick={toggleView}
-            aria-pressed={view3d}
-            aria-label={view3d ? "Switch to flat 2D board" : "Switch to 3D board"}
-            className="min-w-16 border-[3px] border-black bg-white px-3 font-head text-lg shadow-md active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
-          >
-            {view3d ? "2D" : "3D"}
-          </button>
-        </div>
-        <div className="border-[3px] border-black shadow-lg">
-          {view3d ? (
-            <Board3D
-              fen={game.fen}
-              orientation={game.myColor === "b" ? "black" : "white"}
-              selected={selected}
-              targets={targets}
-              lastMove={last ? { from: last.from, to: last.to } : undefined}
-              interactive={myTurn && !busy}
-              onSquareClick={onSquareClick}
-            />
-          ) : (
-          <Chessboard
-            options={{
-              id: `game-${game.id}`,
-              position: game.fen,
-              boardOrientation: game.myColor === "b" ? "black" : "white",
-              allowDragging: myTurn && !busy,
-              canDragPiece: ({ piece }) => piece.pieceType[0] === game.myColor,
-              onPieceDrop: ({ sourceSquare, targetSquare }) => {
-                if (!targetSquare || !isLegal(sourceSquare, targetSquare)) return false;
-                void play(sourceSquare, targetSquare);
-                return true;
-              },
-              onSquareClick,
-              squareStyles,
-              darkSquareStyle: { backgroundColor: "#0e7c7b" },
-              lightSquareStyle: { backgroundColor: "#fff1c9" },
-              animationDurationInMs: 250,
-            }}
-          />
-          )}
-        </div>
+        <p role="status" aria-live="polite" className={`border-[3px] border-black px-4 py-2 font-head text-lg ${myTurn ? "bg-genda" : "bg-white"}`}>
+          {status}
+        </p>
+        <Board3D
+          fen={game.fen}
+          orientation={game.myColor === "b" ? "black" : "white"}
+          selected={selected}
+          targets={targets}
+          lastMove={last ? { from: last.from, to: last.to } : undefined}
+          interactive={myTurn && !busy}
+          onSquareClick={onSquareClick}
+        />
       </div>
 
       <aside className="flex flex-col gap-3 text-base">
