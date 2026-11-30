@@ -5,8 +5,8 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 
-type Kind = "p" | "n" | "b" | "r" | "q" | "k";
-type Side = "w" | "b";
+export type Kind = "p" | "n" | "b" | "r" | "q" | "k";
+export type Side = "w" | "b";
 type PieceState = { id: string; kind: Kind; side: Side; square: string; captured: boolean };
 
 export type SpokenMove = { uci: string; hi?: string; en?: string };
@@ -26,10 +26,10 @@ export const SCRIPT: SpokenMove[] = [
   { uci: "g5f7", hi: "घोड़े से f7 काटो!", en: "Knight takes f7!" },
 ];
 
-const IVORY = "#fff6e0";
-const NEEL = "#2f3a8f";
-const HALDI = "#fff1c9";
-const MOR = "#0e7c7b";
+export const IVORY = "#fff6e0";
+export const NEEL = "#2f3a8f";
+export const HALDI = "#fff1c9";
+export const MOR = "#0e7c7b";
 
 function initialPieces(): PieceState[] {
   const back: Kind[] = ["r", "n", "b", "q", "k", "b", "n", "r"];
@@ -44,7 +44,7 @@ function initialPieces(): PieceState[] {
   return out;
 }
 
-function squareToXZ(square: string): [number, number] {
+export function squareToXZ(square: string): [number, number] {
   return [square.charCodeAt(0) - 97 - 3.5, 3.5 - (Number(square[1]) - 1)];
 }
 
@@ -54,7 +54,7 @@ function lathe(points: [number, number][]) {
 
 const BASE: [number, number][] = [[0, 0], [0.36, 0], [0.36, 0.07], [0.3, 0.11], [0.32, 0.15], [0.22, 0.2]];
 
-function useGeometries() {
+export function useGeometries() {
   return useMemo(() => {
     const knightShape = new THREE.Shape();
     const pts: [number, number][] = [[-0.2, 0], [0.22, 0], [0.18, 0.28], [0.26, 0.52], [0.2, 0.62], [0.02, 0.74], [-0.04, 0.66], [-0.3, 0.5], [-0.32, 0.4], [-0.12, 0.38], [-0.2, 0.2]];
@@ -82,9 +82,9 @@ function useGeometries() {
   }, []);
 }
 
-type Geos = ReturnType<typeof useGeometries>;
+export type Geos = ReturnType<typeof useGeometries>;
 
-function PieceBody({ kind, side, geos }: { kind: Kind; side: Side; geos: Geos }) {
+export function PieceBody({ kind, side, geos }: { kind: Kind; side: Side; geos: Geos }) {
   const color = side === "w" ? IVORY : NEEL;
   const mat = <meshStandardMaterial color={color} roughness={0.45} metalness={0.05} />;
   const outline = <Outlines thickness={0.025} color="black" />;

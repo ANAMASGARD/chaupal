@@ -121,3 +121,11 @@ Working notes for humans and agents. Update the changelog with every commit.
   is public. Sarvam goes through a third Sprites Connector (`sarvam`,
   `api-subscription-key`); the key is stripped from the Sprite env. Clerk `UserButton`
   shows on the landing header when signed in, a Sign in button otherwise.
+- 2026-11-30 — `feat: playable 3D chess board in the game room`. `components/chess/board-3d.tsx`
+  renders the live FEN with the landing page's 3D pieces (exported from `chess-scene.tsx`):
+  click a piece then a square, legal targets shown as discs/rings, selected square in
+  indigo, last move tinted marigold, moved piece animates (knight hops). Camera sits behind
+  the player's colour with limited orbit. Moves still go through the same
+  `make_chess_move` action. 2D/3D toggle beside the status line, remembered in
+  localStorage; 3D is the default. Not yet clicked through by an agent (needs a signed-in
+  session).
