@@ -139,3 +139,8 @@ Working notes for humans and agents. Update the changelog with every commit.
   (height still equals `--stage`, so it fits a laptop screen), and drei `<Bounds fit
   observe>` frames the board plus a hidden piece-height box so no corner or back-rank
   piece is cropped at any width. Second side's pieces are deep blue (`#1d2b8f`) again.
+
+## 2026-11-30 — Whole-page translation (Sarvam)
+- Picking a language now translates all visible text on the current page (text nodes + placeholder/aria-label/title) via `POST /api/i18n/page` -> Sarvam, cached in `ui_translations` (`dyn:<hash>` keys).
+- `components/i18n/page-translator.tsx` observes DOM changes, restores English on switch-back. Moves, URLs, chess notation and Clerk widgets are skipped (`translate="no"`, `shouldTranslate`).
+- Endpoint is signed-in only and rate limited (40/min). Not exercised end-to-end signed-in by the agent.

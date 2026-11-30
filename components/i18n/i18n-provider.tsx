@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { LANGUAGES, isLanguage, type LanguageCode } from "@/lib/i18n/languages";
 import { STRINGS, type StringKey } from "@/lib/i18n/strings";
+import { PageTranslator } from "./page-translator";
 
 type I18n = {
   lang: LanguageCode;
@@ -18,6 +19,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<LanguageCode>("en-IN");
   const [dict, setDict] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
+  const [pageBusy, setPageBusy] = useState(false);
 
   const load = useCallback(async (next: LanguageCode) => {
     if (next === "en-IN") {
@@ -60,7 +62,12 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
 
   const t = useCallback((key: StringKey) => dict[key] ?? STRINGS[key], [dict]);
 
-  return <Ctx.Provider value={{ lang, setLang, t, loading }}>{children}</Ctx.Provider>;
+  return (
+    <Ctx.Provider value={{ lang, setLang, t, loading: loading || pageBusy }}>
+      {children}
+      <PageTranslator lang={lang} onBusy={setPageBusy} />
+    </Ctx.Provider>
+  );
 }
 
 export function useI18n() {

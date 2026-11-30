@@ -156,7 +156,7 @@ export function GameRoom({ initial, inviteUrl }: { initial: GameView; inviteUrl?
         {game.status === "waiting" && inviteUrl && (
           <div className="border-[3px] border-black bg-genda p-4">
             <p className="font-head text-lg">Invite your family</p>
-            <p className="mt-1 break-all text-sm">{inviteUrl}</p>
+            <p translate="no" className="mt-1 break-all text-sm">{inviteUrl}</p>
             <Button
               className="mt-3 w-full bg-white"
               variant="outline"
@@ -178,7 +178,7 @@ export function GameRoom({ initial, inviteUrl }: { initial: GameView; inviteUrl?
           {game.moves.length === 0 ? (
             <p className="mt-2 text-base">No moves yet.</p>
           ) : (
-            <ol className="mt-1 grid max-h-[calc(var(--stage)-14rem)] min-h-16 grid-cols-2 gap-x-4 overflow-y-auto font-head text-base">
+            <ol translate="no" className="mt-1 grid max-h-[calc(var(--stage)-14rem)] min-h-16 grid-cols-2 gap-x-4 overflow-y-auto font-head text-base">
               {game.moves.map((m, i) => (
                 <li key={i} className={m.mine ? "" : "text-mor"}>
                   {i % 2 === 0 && <span className="text-muted-foreground">{i / 2 + 1}. </span>}
