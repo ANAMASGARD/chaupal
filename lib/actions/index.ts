@@ -2,8 +2,9 @@ import "server-only";
 import { z } from "zod";
 import { chessActions } from "./chess";
 import { ActionError, type Action, type ActionContext } from "./registry";
+import { shareActions } from "./share";
 
-const all: Action[] = [...chessActions] as Action[];
+const all: Action[] = [...chessActions, ...shareActions] as Action[];
 
 export const actions = new Map(all.map((a) => [a.name, a]));
 

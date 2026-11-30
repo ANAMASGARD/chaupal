@@ -1,8 +1,8 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
-import { desc, eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import { db } from "@/db";
-import { messages } from "@/db/schema";
+import { messages, shares } from "@/db/schema";
 import { agentTools, runAction } from "@/lib/actions";
 import { ActionError } from "@/lib/actions/registry";
 import { providerFetch } from "@/lib/integrations/gateway";
@@ -70,8 +70,18 @@ export async function runAgent(input: {
       .limit(HISTORY)
   ).reverse();
 
+  const [pending] = await db
+    .select({ id: shares.id, payload: shares.payload })
+    .from(shares)
+    .where(and(eq(shares.userId, input.userId), eq(shares.status, "pending")))
+    .orderBy(desc(shares.createdAt))
+    .limit(1);
+  const pendingNote = pending
+    ? `\n\nA share is waiting for the user's decision (shareId ${pending.id}): "${(pending.payload as { text: string }).text.slice(0, 200)}". If the user's message is a yes, call confirm_share; if it is a no, call cancel_share. Do not prepare another share for it.`
+    : "";
+
   const convo: ChatMessage[] = [
-    { role: "system", content: systemPrompt(input.userName, language, input.context) },
+    { role: "system", content: systemPrompt(input.userName, language, input.context) + pendingNote },
     ...history.map((m) => ({ role: m.role as "user" | "assistant", content: m.content })),
     { role: "user", content: input.text },
   ];

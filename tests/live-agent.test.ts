@@ -34,6 +34,20 @@ describe.skipIf(!live)("live agent", () => {
     expect(/[\u0900-\u097F]/.test(second.reply)).toBe(true);
   }, 120_000);
 
+  it("asks before sharing and only confirms on the user's next turn", async () => {
+    const { runAgent } = await import("@/lib/agent/run");
+    const { db } = await import("@/db");
+    const { profiles } = await import("@/db/schema");
+    await db.insert(profiles).values({ clerkUserId: userId, displayName: "Dadi" }).onConflictDoNothing();
+    const ask = await runAgent({ userId, userName: "Dadi", text: "परिवार को संदेश भेजो कि आज मैंने शतरंज खेला", context: {} });
+    console.log("share ask:", ask.reply, ask.steps);
+    expect(ask.steps.some((s) => s.name === "share_to_family" && s.ok)).toBe(true);
+    expect(ask.steps.some((s) => s.name === "confirm_share" && s.ok)).toBe(false);
+    const yes = await runAgent({ userId, userName: "Dadi", text: "हाँ, भेज दो", context: {} });
+    console.log("share yes:", yes.reply, yes.steps);
+    expect(yes.steps.some((s) => s.name === "confirm_share" && s.ok)).toBe(true);
+  }, 120_000);
+
   it("synthesizes Hindi speech and transcribes it back", async () => {
     const { synthesize, transcribe } = await import("@/lib/integrations/gnani");
     const wav = await synthesize("घोड़ा एफ तीन पर चलाओ");

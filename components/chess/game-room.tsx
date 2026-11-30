@@ -3,6 +3,7 @@
 import { Chess, type Square } from "chess.js";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Chessboard } from "react-chessboard";
+import { requestShare } from "@/components/share/consent-card";
 import { Button } from "@/components/ui/button";
 import type { GameView } from "@/lib/chess/repo";
 
@@ -84,6 +85,15 @@ export function GameRoom({ initial, inviteUrl }: { initial: GameView; inviteUrl?
     },
     [game.id, game.revision, refresh],
   );
+
+  const shareGame = async () => {
+    try {
+      const share = await postAction("share_to_family", { kind: "game", gameId: game.id });
+      requestShare(share.shareId);
+    } catch (error) {
+      setNotice({ tone: "warn", text: (error as Error).message });
+    }
+  };
 
   const isLegal = (from: string, to: string) =>
     chess.moves({ square: from as Square, verbose: true }).some((m) => m.to === to);
@@ -172,6 +182,9 @@ export function GameRoom({ initial, inviteUrl }: { initial: GameView; inviteUrl?
             >
               {copied ? "Link copied" : "Copy invite link"}
             </Button>
+            <Button className="mt-3 w-full" variant="secondary" onClick={() => shareGame()}>
+              Send on Telegram <span lang="hi">टेलीग्राम पर भेजें</span>
+            </Button>
           </div>
         )}
 
@@ -192,6 +205,12 @@ export function GameRoom({ initial, inviteUrl }: { initial: GameView; inviteUrl?
             </ol>
           )}
         </div>
+
+        {game.status === "finished" && (
+          <Button variant="secondary" onClick={() => shareGame()}>
+            Tell the family <span lang="hi">परिवार को बताएँ</span>
+          </Button>
+        )}
 
         {game.status === "active" && game.myColor && (
           <Button

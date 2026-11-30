@@ -4,13 +4,13 @@ import { Keyboard, Loader2, Mic, Square, Volume2, VolumeX } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { REFRESH_EVENT } from "@/components/chess/game-room";
+import { ConsentCard, requestShare } from "@/components/share/consent-card";
 import { toWav16k } from "@/lib/audio/wav";
 
 type Step = { name: string; ok: boolean; summary: string };
 type Phase = "idle" | "listening" | "transcribing" | "thinking" | "speaking";
 type AgentContext = { page?: "chess" | "rangoli" | "dashboard" | "family"; gameId?: string };
 
-export const SHARE_EVENT = "chaupal:share";
 const MAX_RECORDING_MS = 28_000;
 
 const PHASE_LABEL: Record<Phase, { en: string; hi: string }> = {
@@ -103,7 +103,7 @@ export function VoiceBar({ context = {} }: { context?: AgentContext }) {
         setReply(body.reply);
         setSteps(body.steps);
         if (body.effects?.refresh) window.dispatchEvent(new Event(REFRESH_EVENT));
-        if (body.effects?.shareId) window.dispatchEvent(new CustomEvent(SHARE_EVENT, { detail: body.effects.shareId }));
+        if (body.effects?.shareId) requestShare(body.effects.shareId);
         if (body.effects?.navigate && body.effects.navigate !== pathname) router.push(body.effects.navigate);
         else router.refresh();
         await speak(body.reply, controller.signal);
@@ -171,6 +171,9 @@ export function VoiceBar({ context = {} }: { context?: AgentContext }) {
       aria-label="Talk to Chaupal"
       className="fixed inset-x-0 bottom-0 z-40 border-t-[3px] border-black bg-white/95 backdrop-blur-none"
     >
+      <div className="absolute inset-x-0 bottom-full px-4">
+        <ConsentCard />
+      </div>
       <div className="mx-auto flex max-w-6xl items-end gap-4 px-4 py-3 sm:gap-6">
         <button
           type="button"

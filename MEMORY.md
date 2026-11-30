@@ -59,3 +59,12 @@ Working notes for humans and agents. Update the changelog with every commit.
   chips, stop, mute, text fallback. Verified live (`LIVE=1 npx vitest run
   tests/live-agent.test.ts`): Hindi request created a computer game, "घोड़ा f3 पर चलाओ"
   played Nf3 with a Hindi reply, and Gnani TTS → STT round-tripped Hindi.
+- 2026-11-30 — `feat: integrate Telegram for consent-gated family sharing`. Share actions
+  (`share_to_family` → pending, `confirm_share`, `cancel_share`) with `checkConsent`:
+  the agent cannot confirm in the turn that created the share; taps on the Haan / Mat
+  bhejo card always can. The latest pending share is injected into the agent prompt so
+  "haan" confirms rather than re-creating. Telegram via Bot API (native fetch):
+  single-use 15-minute deep-link token (`?start=` / `?startgroup=`) verified with
+  `getUpdates`, so no webhook or Clerk exception. Without a bot token, confirm reports
+  "not connected" and the card offers Web Share / copy. `/family` page shows link status
+  and share history. Live test passed (ask → "हाँ, भेज दो" → honest not-connected result).
