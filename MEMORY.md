@@ -32,3 +32,8 @@ Working notes for humans and agents. Update the changelog with every commit.
   custom connectors via the Sprites API, verified the OpenAI connector from inside the
   Sprite (model list returned). Added gateway-aware provider fetch, deploy/start
   scripts and the connector smoke test.
+- 2026-11-30 — `feat: neobrutalist Chaupal design system and landing page`. shadcn +
+  neobrutalism registry (button, card, badge, input, alert), chaupal palette (haldi,
+  genda, sindoor, mor, neel, kajal), Archivo Black / Space Grotesk / Mukta, 20px base.
+  Landing page with the knight-captures-rook hero. Proxy now lets public static files
+  through and rewrites missing second factor to a friendly `/two-step` page (check kept).

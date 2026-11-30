@@ -1,26 +1,130 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
+  --font-head: var(--font-archivo-black), var(--font-mukta), sans-serif;
+  --font-sans: var(--font-space-grotesk), var(--font-mukta), sans-serif;
+  --font-hindi: var(--font-mukta), sans-serif;
+  --radius: var(--radius);
+
+  --shadow-xs: 1px 1px 0 0 var(--border);
+  --shadow-sm: 2px 2px 0 0 var(--border);
+  --shadow: 3px 3px 0 0 var(--border);
+  --shadow-md: 4px 4px 0 0 var(--border);
+  --shadow-lg: 6px 6px 0 0 var(--border);
+  --shadow-xl: 10px 10px 0 1px var(--border);
+  --shadow-2xl: 16px 16px 0 1px var(--border);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-haldi: #fff1c9;
+  --color-genda: #ffb703;
+  --color-sindoor: #e5383b;
+  --color-mor: #0e7c7b;
+  --color-neel: #2f3a8f;
+  --color-kajal: #000;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --radius: 0;
+  --background: #fff1c9;
+  --foreground: #000;
+  --card: #fff;
+  --card-foreground: #000;
+  --primary: #ffb703;
+  --primary-hover: #ffc634;
+  --primary-foreground: #000;
+  --secondary: #0e7c7b;
+  --secondary-hover: #0b6766;
+  --secondary-foreground: #fff;
+  --muted: #fbe3a2;
+  --muted-foreground: #3d3627;
+  --accent: #ffe08a;
+  --accent-foreground: #000;
+  --destructive: #e5383b;
+  --destructive-foreground: #000;
+  --border: #000;
+  --input: #fff;
+  --ring: #2f3a8f;
+}
+
+html {
+  font-size: 125%; /* 20px base for older eyes */
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  line-height: 1.5;
+}
+
+:focus-visible {
+  outline: 4px solid var(--ring);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-head);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+[lang="hi"] {
+  font-family: var(--font-hindi);
+}
+
+@keyframes knight-hop {
+  0%, 30% { transform: translate(0, 0); }
+  60% { transform: translate(50%, -130%) rotate(-10deg) scale(1.15); }
+  85%, 100% { transform: translate(100%, -200%); }
+}
+
+@keyframes captured {
+  0%, 80% { opacity: 1; }
+  100% { opacity: 0; transform: scale(0.6); }
+}
+
+.anim-captured {
+  animation: captured 1400ms 900ms both;
+}
+
+@keyframes bubble-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+.anim-bubble {
+  animation: bubble-in 500ms 300ms both cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+.anim-knight {
+  animation: knight-hop 1400ms 900ms both cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

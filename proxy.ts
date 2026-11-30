@@ -3,22 +3,26 @@ import { NextResponse } from "next/server";
 
 export default clerkMiddleware(async (auth, request) => {
   const path = request.nextUrl.pathname;
-  if (path === "/" || /^\/sign-(in|up)(\/|$)/.test(path)) return;
+  if (path === "/" || path === "/two-step" || /^\/sign-(in|up)(\/|$)/.test(path)) return;
 
   const session = await auth();
+  const isApi = /^\/(api|trpc)(\/|$)/.test(path);
   if (!session.isAuthenticated) {
-    if (/^\/(api|trpc)(\/|$)/.test(path)) {
+    if (isApi) {
       return NextResponse.json({ error: "Authentication required" }, { status: 401 });
     }
     return session.redirectToSignIn({ returnBackUrl: request.url });
   }
 
   if ((session.factorVerificationAge?.[1] ?? -1) < 0) {
-    return new NextResponse("Sign in with a second factor to continue.", { status: 403 });
+    if (isApi) {
+      return NextResponse.json({ error: "Sign in with a second factor to continue." }, { status: 403 });
+    }
+    return NextResponse.rewrite(new URL("/two-step", request.url), { status: 403 });
   }
 });
 
 export const config = {
-  // Only the framework assets and the landing page's public files skip Clerk.
-  matcher: ["/((?!_next/static/|_next/image$|favicon\\.ico$|(?:next|vercel|window|globe|file)\\.svg$).*)"],
+  // Framework assets and static files from public/ skip Clerk; everything else runs it.
+  matcher: ["/((?!_next/static/|_next/image$|[^?]*\\.(?:svg|png|jpg|jpeg|webp|ico|woff2?|txt)$).*)"],
 };
