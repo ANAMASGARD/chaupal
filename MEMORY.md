@@ -49,3 +49,13 @@ Working notes for humans and agents. Update the changelog with every commit.
   create/get/move/resign actions behind `/api/actions/[name]`; polling `/api/games/[id]`.
   Pages `/play/new`, `/play/[gameId]`, `/join/[code]`. Promotion auto-queens. 10 vitest
   tests pass.
+- 2026-11-30 — `feat: add Hindi and English voice interaction with Gnani AI`. Agent tool
+  loop (`lib/agent/run.ts`, native fetch, OpenAI-compatible chat completions, max 6 tool
+  calls, 12-message history persisted in `messages`) over the shared action registry.
+  `gpt-5.4-mini` rejects tools with reasoning effort on chat completions, so
+  `reasoning_effort: "none"`. Gnani Prisma v3.0 STT (`hi-IN,en-IN`, `codemix`) and Timbre
+  v2.5 TTS routes with size limits and per-user rate limits. Browser recording is decoded
+  and re-encoded as 16 kHz mono WAV. Voice bar: tap to talk, states, transcript, tool
+  chips, stop, mute, text fallback. Verified live (`LIVE=1 npx vitest run
+  tests/live-agent.test.ts`): Hindi request created a computer game, "घोड़ा f3 पर चलाओ"
+  played Nf3 with a Hindi reply, and Gnani TTS → STT round-tripped Hindi.

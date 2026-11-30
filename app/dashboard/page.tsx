@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { AppHeader } from "@/components/app-header";
+import { VoiceBar } from "@/components/voice/voice-bar";
 import { db } from "@/db";
 import { games } from "@/db/schema";
 import { ensureProfile } from "@/lib/auth/user";
@@ -78,6 +79,7 @@ export default function DashboardPage() {
         <Suspense fallback={<p className="text-xl">Opening your chaupal…</p>}>
           <Dashboard />
         </Suspense>
+        <VoiceBar context={{ page: "dashboard" }} />
       </main>
     </>
   );

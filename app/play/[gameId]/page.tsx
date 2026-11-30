@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { AppHeader } from "@/components/app-header";
 import { GameRoom } from "@/components/chess/game-room";
+import { VoiceBar } from "@/components/voice/voice-bar";
 import { appUrl } from "@/lib/actions/chess";
 import { requireUserId } from "@/lib/auth/user";
 import { colorOf } from "@/lib/chess/engine";
@@ -19,6 +20,7 @@ async function Room({ params }: { params: Promise<{ gameId: string }> }) {
   return (
     <>
       <GameRoom initial={view} inviteUrl={view.inviteCode ? appUrl(`/join/${view.inviteCode}`) : undefined} />
+      <VoiceBar context={{ gameId: game.id, page: "chess" }} />
     </>
   );
 }
