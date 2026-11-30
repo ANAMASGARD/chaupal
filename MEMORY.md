@@ -41,3 +41,11 @@ Working notes for humans and agents. Update the changelog with every commit.
   Additive migration `0001_social_games` (games, game_moves, rangolis, messages, shares,
   profile columns) applied to Neon. `ensureProfile()` upserts the profile; `/dashboard`
   shows the four tiles and recent games. Sign-in/up fallback redirects now `/dashboard`.
+- 2026-11-30 — `feat: implement multiplayer chess and game persistence`. Pure
+  `lib/chess/engine.ts` (membership, turn, status, revision, legality, outcome) with
+  Hindi piece names for legal moves; `lib/chess/repo.ts` persists with a conditional
+  `UPDATE ... WHERE revision = expected` and explains stale moves ("Your opponent played
+  X first"); two-ply computer opponent. Shared action registry (`lib/actions`) with
+  create/get/move/resign actions behind `/api/actions/[name]`; polling `/api/games/[id]`.
+  Pages `/play/new`, `/play/[gameId]`, `/join/[code]`. Promotion auto-queens. 10 vitest
+  tests pass.
