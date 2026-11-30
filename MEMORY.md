@@ -37,3 +37,7 @@ Working notes for humans and agents. Update the changelog with every commit.
   genda, sindoor, mor, neel, kajal), Archivo Black / Space Grotesk / Mukta, 20px base.
   Landing page with the knight-captures-rook hero. Proxy now lets public static files
   through and rewrites missing second factor to a friendly `/two-step` page (check kept).
+- 2026-11-30 — `feat: add social game schema, profile provisioning and dashboard`.
+  Additive migration `0001_social_games` (games, game_moves, rangolis, messages, shares,
+  profile columns) applied to Neon. `ensureProfile()` upserts the profile; `/dashboard`
+  shows the four tiles and recent games. Sign-in/up fallback redirects now `/dashboard`.

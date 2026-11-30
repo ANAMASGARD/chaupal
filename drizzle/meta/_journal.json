@@ -8,6 +8,13 @@
       "when": 1795976985652,
       "tag": "0000_init_profiles",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796015514073,
+      "tag": "0001_social_games",
+      "breakpoints": true
     }
   ]
 }
