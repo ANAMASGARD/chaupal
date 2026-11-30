@@ -11,7 +11,9 @@ export default clerkMiddleware(async (auth, request) => {
     if (isApi) {
       return NextResponse.json({ error: "Authentication required" }, { status: 401 });
     }
-    return session.redirectToSignIn({ returnBackUrl: request.url });
+    // Behind the Sprite proxy request.url is the internal 0.0.0.0:8080 origin.
+    const publicUrl = new URL(request.nextUrl.pathname + request.nextUrl.search, process.env.APP_URL ?? request.url);
+    return session.redirectToSignIn({ returnBackUrl: publicUrl.toString() });
   }
 
   if ((session.factorVerificationAge?.[1] ?? -1) < 0) {
