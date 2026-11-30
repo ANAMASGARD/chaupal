@@ -45,6 +45,7 @@ function summarize(name: string, result: unknown) {
   if (name === "make_chess_move") return `Played ${r.played}${r.computerReplied ? `, computer replied ${r.computerReplied}` : ""}`;
   if (name === "create_chess_game") return r.mode === "computer" ? "Started a game with the computer" : "Created a family game";
   if (name === "get_chess_game") return "Read the board";
+  if (name === "get_rangoli") return "Looked at the rangoli";
   if (name === "share_to_family") return "Prepared a share — waiting for your yes";
   if (name === "confirm_share") return String(r.outcome ?? "Shared");
   if (name === "cancel_share") return "Kept it at home";

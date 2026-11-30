@@ -48,6 +48,15 @@ describe.skipIf(!live)("live agent", () => {
     expect(yes.steps.some((s) => s.name === "confirm_share" && s.ok)).toBe(true);
   }, 120_000);
 
+  it("fills exactly the rangoli regions the user names", async () => {
+    const { runAgent } = await import("@/lib/agent/run");
+    const { loadRangoli } = await import("@/lib/actions/rangoli");
+    const turn = await runAgent({ userId, userName: "Dadi", text: "रंगोली में बीच में पीला और बाहर लाल भरो", context: { page: "rangoli" } });
+    console.log("rangoli:", turn.reply, turn.steps);
+    const row = await loadRangoli(userId);
+    expect(row.fills).toEqual({ center: "yellow", border: "red" });
+  }, 120_000);
+
   it("synthesizes Hindi speech and transcribes it back", async () => {
     const { synthesize, transcribe } = await import("@/lib/integrations/gnani");
     const wav = await synthesize("घोड़ा एफ तीन पर चलाओ");

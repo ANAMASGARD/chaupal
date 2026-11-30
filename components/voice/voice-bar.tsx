@@ -195,7 +195,7 @@ export function VoiceBar({ context = {} }: { context?: AgentContext }) {
           {reply && <p className="line-clamp-2 text-lg">{reply}</p>}
           {steps.length > 0 && (
             <ul className="mt-1 flex flex-wrap gap-2" aria-label="What Chaupal did">
-              {steps.filter((s) => s.name !== "get_chess_game" || !s.ok).map((s, i) => (
+              {steps.filter((s) => !s.name.startsWith("get_") || !s.ok).map((s, i) => (
                 <li key={i} className={`border-2 border-black px-2 text-sm font-semibold ${s.ok ? "bg-genda" : "bg-sindoor"}`}>
                   {s.summary}
                 </li>

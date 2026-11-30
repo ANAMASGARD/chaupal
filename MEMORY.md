@@ -68,3 +68,10 @@ Working notes for humans and agents. Update the changelog with every commit.
   `getUpdates`, so no webhook or Clerk exception. Without a bot token, confirm reports
   "not connected" and the card offers Web Share / copy. `/family` page shows link status
   and share history. Live test passed (ask → "हाँ, भेज दो" → honest not-connected result).
+- 2026-11-30 — `feat: add rangoli generator with voice region fills`. Deterministic SVG
+  generator (`lib/rangoli/generator.ts`) with named regions center, inner-ring, petals,
+  outer-ring, border; symmetry 6/8/10/12 and lotus/leaf/drop petals. Hindi/Hinglish/English
+  colour names (`lib/rangoli/colors.ts`). Revision-checked actions get/fill/set design/
+  clear. `/rangoli` studio: tap-to-fill palette, pattern controls, "Show the family" which
+  renders the SVG to PNG in the browser and attaches it to the pending share. Live test:
+  "बीच में पीला और बाहर लाल भरो" filled exactly {center: yellow, border: red}.
