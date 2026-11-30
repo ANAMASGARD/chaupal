@@ -1,5 +1,17 @@
 import { sql } from "drizzle-orm";
-import { index, integer, jsonb, pgTable, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
+import { index, integer, jsonb, pgTable, primaryKey, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
+
+export const uiTranslations = pgTable(
+  "ui_translations",
+  {
+    lang: text("lang").notNull(),
+    key: text("key").notNull(),
+    sourceHash: text("source_hash").notNull(),
+    text: text("text").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.lang, t.key] })],
+);
 
 export const profiles = pgTable("profiles", {
   clerkUserId: text("clerk_user_id").primaryKey(),

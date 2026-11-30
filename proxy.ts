@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 
 export default clerkMiddleware(async (auth, request) => {
   const path = request.nextUrl.pathname;
-  if (path === "/" || /^\/sign-(in|up)(\/|$)/.test(path)) return;
+  if (path === "/" || path.startsWith("/api/i18n/") || /^\/sign-(in|up)(\/|$)/.test(path)) return;
 
   const session = await auth();
   const isApi = /^\/(api|trpc)(\/|$)/.test(path);

@@ -1,6 +1,7 @@
 import { ClerkProvider } from "@clerk/nextjs";
 import type { Metadata } from "next";
 import { Archivo_Black, Mukta, Space_Grotesk } from "next/font/google";
+import { I18nProvider } from "@/components/i18n/i18n-provider";
 import "./globals.css";
 
 const archivoBlack = Archivo_Black({
@@ -38,7 +39,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${archivoBlack.variable} ${spaceGrotesk.variable} ${mukta.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        <ClerkProvider>{children}</ClerkProvider>
+        <ClerkProvider>
+          <I18nProvider>{children}</I18nProvider>
+        </ClerkProvider>
       </body>
     </html>
   );

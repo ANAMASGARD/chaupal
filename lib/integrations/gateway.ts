@@ -19,6 +19,11 @@ const providers = {
     keyEnv: "GNANI_API_KEY",
     header: (key) => ({ "X-API-Key-ID": key }),
   },
+  sarvam: {
+    baseUrlEnv: "SARVAM_BASE_URL",
+    keyEnv: "SARVAM_API_KEY",
+    header: (key) => ({ "api-subscription-key": key }),
+  },
 } satisfies Record<string, Provider>;
 
 export type ProviderName = keyof typeof providers;

@@ -1,139 +1,136 @@
+import { Crown, Flower2, Mic, ShieldCheck, Sparkles, Users } from "lucide-react";
 import Link from "next/link";
-import { HeroBoard } from "@/components/landing/hero-board";
-import { SiteHeader } from "@/components/site-header";
+import { T } from "@/components/i18n/i18n-provider";
+import { HeroChess } from "@/components/landing/hero-chess";
+import { LandingHeader } from "@/components/landing/landing-header";
 import { Button } from "@/components/ui/button";
+import { LANGUAGES } from "@/lib/i18n/languages";
 
 const steps = [
-  {
-    title: "You speak",
-    hindi: "आप बोलिए",
-    body: "Tap the big red button and talk the way you talk to family — Hindi, English or both in one sentence.",
-  },
-  {
-    title: "Chaupal acts",
-    hindi: "चौपाल करता है",
-    body: "Your companion picks the right action: a chess move, a colour for the rangoli, a message for the family group.",
-  },
-  {
-    title: "Family sees it",
-    hindi: "परिवार देखता है",
-    body: "The same board updates on your grandson's phone within seconds. His reply comes home the same way.",
-  },
-];
+  { title: "how.1.title", body: "how.1.body", Icon: Mic, tone: "bg-sindoor" },
+  { title: "how.2.title", body: "how.2.body", Icon: Sparkles, tone: "bg-genda" },
+  { title: "how.3.title", body: "how.3.body", Icon: Users, tone: "bg-mor text-white" },
+] as const;
 
 export default function Home() {
   return (
     <>
-      <SiteHeader />
+      <LandingHeader />
       <main id="main" className="flex-1">
-        <section className="mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-10 md:grid-cols-[1.1fr_1fr] md:pt-16">
-          <div className="min-w-0">
-            <p lang="hi" className="mb-4 text-2xl font-extrabold text-neel">
-              शाम की चौपाल, अब हर घर में
-            </p>
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl">Good company is just a conversation away.</h1>
-            <p className="mt-6 max-w-[34ch] text-xl">
-              Meet Chaupal, your voice-first companion. Talk, play chess with family, draw a rangoli and
-              keep life&apos;s small moments — simply by speaking.
-            </p>
-            <div className="mt-9 flex flex-wrap gap-4">
-              <Button asChild size="xl">
-                <Link href="/dashboard">Meet your companion</Link>
-              </Button>
-              <Button asChild size="xl" variant="outline" className="bg-white">
-                <Link href="#how">See how it works</Link>
-              </Button>
+        <section className="relative overflow-hidden border-b-[3px] border-black bg-[#1b2160] text-white">
+          <div aria-hidden className="pointer-events-none absolute inset-0 opacity-40 [background-image:radial-gradient(#fff1c9_1px,transparent_1px)] [background-size:28px_28px]" />
+          <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-4 pb-12 pt-10 lg:grid-cols-[1fr_1.15fr] lg:pb-16 lg:pt-14">
+            <div className="min-w-0">
+              <p className="mb-4 inline-flex items-center gap-2 border-2 border-black bg-genda px-3 py-1 text-base font-semibold text-black shadow-md">
+                <span aria-hidden>🪔</span> <T k="hero.kicker" />
+              </p>
+              <h1 className="text-5xl text-haldi sm:text-6xl">
+                <T k="hero.title" />
+              </h1>
+              <p className="mt-5 max-w-[36ch] text-xl text-white/90">
+                <T k="hero.body" />
+              </p>
+              <div className="mt-8 flex flex-wrap gap-4">
+                <Button asChild size="xl">
+                  <Link href="/dashboard"><T k="cta.primary" /></Link>
+                </Button>
+                <Button asChild size="xl" variant="outline" className="bg-white text-black">
+                  <Link href="#how"><T k="cta.secondary" /></Link>
+                </Button>
+              </div>
             </div>
+            <HeroChess />
           </div>
-          <HeroBoard />
         </section>
 
-        <section id="how" className="border-y-[3px] border-black bg-white">
-          <div className="mx-auto max-w-6xl px-5 py-20">
-            <h2 className="max-w-[18ch] text-4xl sm:text-5xl">One voice, one board, the whole family.</h2>
-            <ol className="mt-12 grid gap-0 md:grid-cols-3">
-              {steps.map((step, i) => (
+        <section id="how" className="mx-auto max-w-6xl px-4 py-16">
+          <h2 className="max-w-[20ch] text-4xl"><T k="how.title" /></h2>
+          <ol className="mt-10 grid gap-5 md:grid-cols-3">
+            {steps.map(({ title, body, Icon, tone }, i) => (
+              <li key={title} className="relative border-[3px] border-black bg-white p-6 shadow-lg">
+                <span className="absolute right-5 top-4 font-head text-5xl text-black/10" aria-hidden>{i + 1}</span>
+                <span className={`flex h-14 w-14 items-center justify-center border-[3px] border-black ${tone}`}>
+                  <Icon className="size-7" aria-hidden />
+                </span>
+                <h3 className="mt-5 text-2xl"><T k={title} /></h3>
+                <p className="mt-2 text-lg"><T k={body} /></p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="mx-auto grid max-w-6xl gap-6 px-4 pb-16 md:grid-cols-2">
+          <article className="border-[3px] border-black bg-mor p-8 text-white shadow-xl">
+            <Crown className="size-10" aria-hidden />
+            <h2 className="mt-4 text-3xl"><T k="chess.title" /></h2>
+            <p lang="hi" className="mt-1 font-hindi text-xl font-semibold text-haldi">“घोड़ा f3 पर चलाओ”</p>
+            <p className="mt-4 text-lg"><T k="chess.body" /></p>
+          </article>
+          <article className="border-[3px] border-black bg-genda p-8 shadow-xl">
+            <Flower2 className="size-10" aria-hidden />
+            <h2 className="mt-4 text-3xl"><T k="rangoli.title" /></h2>
+            <p lang="hi" className="mt-1 font-hindi text-xl font-semibold text-neel">“बीच में पीला, बाहर लाल”</p>
+            <p className="mt-4 text-lg"><T k="rangoli.body" /></p>
+          </article>
+        </section>
+
+        <section className="border-y-[3px] border-black bg-white">
+          <div className="mx-auto max-w-6xl px-4 py-16">
+            <h2 className="text-4xl"><T k="lang.title" /></h2>
+            <p className="mt-3 max-w-[52ch] text-lg"><T k="lang.body" /></p>
+            <ul className="mt-8 flex flex-wrap gap-3" aria-label="Supported languages">
+              {LANGUAGES.map((l, i) => (
                 <li
-                  key={step.title}
-                  className="border-[3px] border-black p-7 md:-ml-[3px] first:md:ml-0 [&:not(:first-child)]:-mt-[3px] md:[&:not(:first-child)]:mt-0"
+                  key={l.code}
+                  className={`border-2 border-black px-4 py-2 text-xl font-semibold shadow-md ${["bg-haldi", "bg-genda", "bg-white", "bg-[#ffd9d9]", "bg-[#d4f0ee]"][i % 5]}`}
                 >
-                  <span className="flex h-14 w-14 items-center justify-center border-[3px] border-black bg-genda font-head text-2xl">
-                    {i + 1}
-                  </span>
-                  <h3 className="mt-6 text-2xl">{step.title}</h3>
-                  <p lang="hi" className="text-xl font-semibold text-mor">{step.hindi}</p>
-                  <p className="mt-3 text-lg">{step.body}</p>
+                  {l.native}
                 </li>
               ))}
-            </ol>
+            </ul>
           </div>
-        </section>
-
-        <section className="mx-auto grid max-w-6xl gap-10 px-5 py-20 md:grid-cols-2">
-          <article className="border-[3px] border-black bg-mor p-8 text-white shadow-xl">
-            <h2 className="text-4xl">Chess across cities</h2>
-            <p lang="hi" className="mt-1 text-2xl font-semibold">शतरंज, दूर रहकर भी साथ</p>
-            <p className="mt-5 text-lg">
-              Say “knight to f3” or “घोड़ा f3 पर”. The chess engine checks every move, so nothing illegal
-              ever reaches the board. If your grandson moves first, Chaupal tells you why your move waited.
-            </p>
-          </article>
-          <article className="border-[3px] border-black bg-white p-8 shadow-xl">
-            <h2 className="text-4xl">Rangoli at the doorstep</h2>
-            <p lang="hi" className="mt-1 text-2xl font-semibold text-sindoor">बीच में पीला, बाहर लाल</p>
-            <p className="mt-5 text-lg">
-              A generator draws the pattern; you choose the colours by speaking. Exactly the regions you name
-              are filled — nothing more, nothing less.
-            </p>
-          </article>
         </section>
 
         <section className="bg-neel text-white">
-          <div className="mx-auto max-w-6xl px-5 py-20">
-            <h2 className="max-w-[20ch] text-4xl sm:text-5xl">Nothing leaves the house without your say.</h2>
-            <div className="mt-10 flex flex-wrap items-center gap-5">
-              <span className="border-[3px] border-black bg-genda px-6 py-3 font-head text-2xl text-black shadow-lg">
-                <span lang="hi">हाँ</span> — send it
-              </span>
-              <span className="border-[3px] border-black bg-white px-6 py-3 font-head text-2xl text-black shadow-lg">
-                <span lang="hi">मत भेजो</span> — keep it
-              </span>
+          <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-[1.2fr_1fr]">
+            <div>
+              <h2 className="max-w-[20ch] text-4xl"><T k="consent.title" /></h2>
+              <p className="mt-5 max-w-[48ch] text-lg text-white/90"><T k="consent.body" /></p>
             </div>
-            <p className="mt-8 max-w-[52ch] text-lg">
-              Before a picture or message goes to the family&apos;s Telegram, Chaupal asks. It can&apos;t say yes on
-              your behalf — the server refuses a confirmation that doesn&apos;t come from you.
-            </p>
+            <div className="border-[3px] border-black bg-white p-6 text-black shadow-xl">
+              <p lang="hi" className="font-hindi text-xl font-extrabold">क्या मैं यह रंगोली परिवार को भेज दूँ?</p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <span className="border-[3px] border-black bg-genda px-5 py-2 font-head text-lg shadow-md"><T k="consent.yes" /></span>
+                <span className="border-[3px] border-black bg-white px-5 py-2 font-head text-lg shadow-md"><T k="consent.no" /></span>
+              </div>
+            </div>
           </div>
         </section>
 
-        <section className="mx-auto max-w-6xl px-5 py-20">
-          <h2 className="text-4xl">Built to be trusted</h2>
-          <ul className="mt-8 grid gap-6 text-lg md:grid-cols-3">
-            <li className="border-l-[6px] border-genda pl-5">
-              Runs on a Fly.io Sprite. The agent reaches OpenAI and Gnani through Sprites Connectors, so their
-              keys never sit on the machine.
-            </li>
-            <li className="border-l-[6px] border-mor pl-5">
-              Gnani speech understands Hindi, English and Hinglish, and answers in a natural Indian voice.
-            </li>
-            <li className="border-l-[6px] border-sindoor pl-5">
-              Sign in with Google, GitHub, Facebook or Microsoft — or email. Your games and conversations are
-              visible only to you and the family you invite.
-            </li>
+        <section className="mx-auto max-w-6xl px-4 py-16">
+          <h2 className="flex items-center gap-3 text-4xl">
+            <ShieldCheck className="size-9" aria-hidden /> <T k="trust.title" />
+          </h2>
+          <ul className="mt-8 grid gap-5 text-lg md:grid-cols-3">
+            {(["trust.1", "trust.2", "trust.3"] as const).map((k, i) => (
+              <li key={k} className={`border-[3px] border-black bg-white p-6 shadow-md border-l-[10px] ${["border-l-genda", "border-l-mor", "border-l-sindoor"][i]}`}>
+                <T k={k} />
+              </li>
+            ))}
           </ul>
         </section>
 
         <section className="border-t-[3px] border-black bg-genda">
-          <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-5 py-16 md:flex-row md:items-center md:justify-between">
-            <h2 className="max-w-[20ch] text-4xl">The square is open again.</h2>
+          <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-4 py-14 md:flex-row md:items-center md:justify-between">
+            <h2 className="max-w-[20ch] text-4xl"><T k="final.title" /></h2>
             <Button asChild size="xl" variant="secondary">
-              <Link href="/dashboard">Meet your companion</Link>
+              <Link href="/dashboard"><T k="cta.primary" /></Link>
             </Button>
           </div>
         </section>
       </main>
-      <footer className="border-t-[3px] border-black bg-white px-5 py-6 text-base">
-        <div className="mx-auto max-w-6xl">Chaupal — built for Fly.io Hacksgiving 2026.</div>
+      <footer className="border-t-[3px] border-black bg-white px-4 py-6 text-base">
+        <div className="mx-auto max-w-6xl">Chaupal — <T k="footer" /></div>
       </footer>
     </>
   );

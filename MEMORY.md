@@ -108,3 +108,16 @@ Working notes for humans and agents. Update the changelog with every commit.
   `border-[3px]`, `border-[4px]`), with explicit `rounded-*` utilities still winning
   (the mic stays round). Divided lists and the board stage clip to the radius; Clerk
   sign-in/up use the same radius.
+- 2026-11-30 — `feat: 3D chess landing hero and 22-language UI via Sarvam`. Landing
+  redesigned around an evening-indigo hero with a three.js / @react-three/fiber / drei
+  scene: procedural lathe-geometry pieces with black outlines, a marigold board, warm
+  lamp lighting, auto-rotating orbit, and a scripted Italian-game line whose white moves
+  show the Hindi voice command that produced them (reduced motion = static board).
+  Language picker (English + 22 scheduled languages, native names) in the landing and app
+  headers; `I18nProvider` + `<T k>` translate the landing, menu and dashboard. Strings
+  are translated on demand with Sarvam `sarvam-translate:v1` (batched multi-line requests,
+  429 backoff) and cached in the new `ui_translations` table (migration 0002), so anonymous
+  visitors can only ever trigger translation of the fixed dictionary. `/api/i18n/[lang]`
+  is public. Sarvam goes through a third Sprites Connector (`sarvam`,
+  `api-subscription-key`); the key is stripped from the Sprite env. Clerk `UserButton`
+  shows on the landing header when signed in, a Sign in button otherwise.

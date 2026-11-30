@@ -53,6 +53,7 @@ One action layer: touch, voice and the agent all call the same `runAction(name, 
 | --- | --- | --- |
 | `openai` | Custom API (Bearer) | The agent's reasoning and tool calls (`gpt-5.4-mini`) |
 | `gnani` | Custom API (`X-API-Key-ID`) | Prisma v3.0 speech-to-text, Timbre v2.5 text-to-speech |
+| `sarvam` | Custom API (`api-subscription-key`) | Translating the UI into 22 Indian languages |
 
 Inside the Sprite, `LLM_BASE_URL` and `GNANI_BASE_URL` point at
 `https://api.sprites.dev/v1/gateway/custom_api/<connection_id>`. `lib/integrations/gateway.ts` attaches

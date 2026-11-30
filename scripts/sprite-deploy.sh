@@ -9,16 +9,18 @@ APP_DIR=/home/sprite/chaupal
 APP_URL="${APP_URL:-https://chaupal-bujty.sprites.app}"
 LLM_CONNECTOR="${LLM_CONNECTOR:-https://api.sprites.dev/v1/gateway/custom_api/rTlqTNWgeImjGXKvtpfS3g}"
 GNANI_CONNECTOR="${GNANI_CONNECTOR:-https://api.sprites.dev/v1/gateway/custom_api/jl3-xge-doE-81C2Ik_fBQ}"
+SARVAM_CONNECTOR="${SARVAM_CONNECTOR:-https://api.sprites.dev/v1/gateway/custom_api/D35EQ50qJBxVPR7E8NfchA}"
 
 # Production env: everything from .env.local except provider keys, which live in
 # Sprites Connectors and must never be copied into the Sprite.
 env_file=$(mktemp)
 trap 'rm -f "$env_file"' EXIT
-grep -vE '^(OPENAI_API_KEY|GNANI_API_KEY|LLM_BASE_URL|GNANI_BASE_URL|APP_URL|NEON_BRANCH)=' .env.local > "$env_file"
+grep -vE '^(OPENAI_API_KEY|GNANI_API_KEY|SARVAM_API_KEY|LLM_BASE_URL|GNANI_BASE_URL|SARVAM_BASE_URL|APP_URL|NEON_BRANCH)=' .env.local > "$env_file"
 {
   echo "APP_URL=$APP_URL"
   echo "LLM_BASE_URL=$LLM_CONNECTOR"
   echo "GNANI_BASE_URL=$GNANI_CONNECTOR"
+  echo "SARVAM_BASE_URL=$SARVAM_CONNECTOR"
 } >> "$env_file"
 
 echo "Uploading source to $SPRITE:$APP_DIR"
