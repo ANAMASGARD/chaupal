@@ -22,8 +22,24 @@ Working notes for humans and agents. Update the changelog with every commit.
 
 ## Blockers / manual steps
 
-- Telegram bot token not provided yet (BotFather). Sharing falls back to a link.
+- Telegram bot token not provided yet (BotFather). Sharing falls back to a link. To enable:
+  add `TELEGRAM_BOT_TOKEN` and `TELEGRAM_BOT_USERNAME` to `.env.local`, rerun
+  `scripts/sprite-deploy.sh`.
 - Repository is private; judges need access.
+- Not verified by an agent: signed-in browser flows (needs a human with Clerk 2FA), a
+  physical microphone, and two real devices. The server paths behind them are covered by
+  the live test suite.
+
+## Verification status (2026-11-30)
+
+- Live Sprite: landing 200, `/sign-in` renders Clerk, `/dashboard` redirects to sign-in
+  with a public return URL, anonymous `/api/agent` → 401.
+- Sprite service `chaupal` registered with `http_port` 8080 (restarts on wake);
+  `.env.production.local` mode 600 with no provider keys.
+- `connector-smoke.mjs` from inside the Sprite: gateway list (2 connected), OpenAI chat
+  completion, Gnani TTS — all ok.
+- `npm test`: 20 unit tests pass. `LIVE=1` suite: 4 pass (Hindi chess move, consent,
+  rangoli fills, Gnani round trip).
 
 ## Changelog
 
