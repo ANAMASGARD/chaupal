@@ -1,6 +1,6 @@
 "use client";
 
-import { OrbitControls, Outlines, RoundedBox } from "@react-three/drei";
+import { ContactShadows, OrbitControls, Outlines, RoundedBox } from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Chess } from "chess.js";
 import { useMemo, useRef, useState } from "react";
@@ -112,7 +112,7 @@ function BoardScene({ fen, orientation, selected, targets, lastMove, interactive
   return (
     <>
       <ambientLight intensity={0.6} />
-      <hemisphereLight args={["#fff1c9", "#1b2160", 0.6]} />
+      <hemisphereLight args={["#fff8e7", "#8a6d3b", 0.6]} />
       <pointLight position={[3.5, 7, 3]} intensity={60} color="#ffcf8a" castShadow shadow-mapSize={[1024, 1024]} />
       <directionalLight position={[-6, 8, -4]} intensity={0.6} color="#b8c4ff" />
       <RoundedBox args={[9, 0.5, 9]} radius={0.18} position={[0, -0.36, 0]} receiveShadow>
@@ -140,11 +140,12 @@ function BoardScene({ fen, orientation, selected, targets, lastMove, interactive
           onClick={() => click(p.square)}
         />
       ))}
+      <ContactShadows position={[0, -0.62, 0]} opacity={0.45} scale={13} blur={2.4} far={3} />
       <OrbitControls
         enableZoom={false}
         enablePan={false}
-        minPolarAngle={0.35}
-        maxPolarAngle={1.1}
+        minPolarAngle={0.2}
+        maxPolarAngle={0.75}
         minAzimuthAngle={orientation === "white" ? -0.7 : Math.PI - 0.7}
         maxAzimuthAngle={orientation === "white" ? 0.7 : Math.PI + 0.7}
       />
@@ -153,10 +154,10 @@ function BoardScene({ fen, orientation, selected, targets, lastMove, interactive
 }
 
 export default function Board3D(props: Props) {
-  const z = props.orientation === "white" ? 9.6 : -9.6;
+  const z = props.orientation === "white" ? 6.6 : -6.6;
   return (
-    <div className="aspect-square w-full cursor-pointer bg-[#1b2160]">
-      <Canvas key={props.orientation} shadows dpr={[1, 2]} camera={{ position: [0, 10.5, z], fov: 42 }}>
+    <div className="aspect-square w-full cursor-pointer bg-haldi">
+      <Canvas key={props.orientation} shadows dpr={[1, 2]} gl={{ alpha: true }} camera={{ position: [0, 12.2, z], fov: 40 }}>
         <BoardScene {...props} />
       </Canvas>
     </div>

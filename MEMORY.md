@@ -129,3 +129,7 @@ Working notes for humans and agents. Update the changelog with every commit.
   `make_chess_move` action. 2D/3D toggle beside the status line, remembered in
   localStorage; 3D is the default. Not yet clicked through by an agent (needs a signed-in
   session).
+- 2026-11-30 — `style: brighter 3D game board`. Removed the navy backdrop (board now sits
+  on the haldi page colour), black pieces are true ebony instead of indigo (also on the
+  landing scene), camera tilted about 60° so every square is visible like the 2D board,
+  orbit limited to small tilts, contact shadows added under the board.

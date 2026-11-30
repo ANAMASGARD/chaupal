@@ -11,8 +11,8 @@ import type { GameView } from "@/lib/chess/repo";
 const Board3D = dynamic(() => import("./board-3d"), {
   ssr: false,
   loading: () => (
-    <div className="flex aspect-square w-full items-center justify-center bg-[#1b2160]">
-      <span className="animate-pulse text-7xl text-genda" aria-hidden>♞</span>
+    <div className="flex aspect-square w-full items-center justify-center bg-haldi">
+      <span className="animate-pulse text-7xl" aria-hidden>♞</span>
     </div>
   ),
 });

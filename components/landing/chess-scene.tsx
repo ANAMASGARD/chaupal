@@ -28,6 +28,7 @@ export const SCRIPT: SpokenMove[] = [
 
 export const IVORY = "#fff6e0";
 export const NEEL = "#2f3a8f";
+export const EBONY = "#262626";
 export const HALDI = "#fff1c9";
 export const MOR = "#0e7c7b";
 
@@ -85,8 +86,8 @@ export function useGeometries() {
 export type Geos = ReturnType<typeof useGeometries>;
 
 export function PieceBody({ kind, side, geos }: { kind: Kind; side: Side; geos: Geos }) {
-  const color = side === "w" ? IVORY : NEEL;
-  const mat = <meshStandardMaterial color={color} roughness={0.45} metalness={0.05} />;
+  const color = side === "w" ? IVORY : EBONY;
+  const mat = <meshStandardMaterial color={color} roughness={side === "w" ? 0.45 : 0.3} metalness={side === "w" ? 0.05 : 0.25} />;
   const outline = <Outlines thickness={0.025} color="black" />;
   const part = (key: string, geo: THREE.BufferGeometry, pos: [number, number, number] = [0, 0, 0], rot?: [number, number, number]) => (
     <mesh key={key} geometry={geo} position={pos} rotation={rot} castShadow>
